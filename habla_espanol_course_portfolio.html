@@ -1,0 +1,733 @@
+
+<style>
+* { box-sizing: border-box; margin: 0; padding: 0; }
+body { font-family: var(--font-sans); color: var(--color-text-primary); background: transparent; }
+
+:root {
+  --accent: #1D9E75;
+  --accent-light: #E1F5EE;
+  --accent-dark: #085041;
+  --gold: #BA7517;
+  --gold-light: #FAEEDA;
+  --coral: #D85A30;
+  --coral-light: #FAECE7;
+  --border: var(--color-border-tertiary);
+}
+
+.page { display: none; }
+.page.active { display: block; }
+
+nav {
+  position: sticky; top: 0; z-index: 100;
+  background: var(--color-background-primary);
+  border-bottom: 0.5px solid var(--border);
+  padding: 0 1.5rem;
+  display: flex; align-items: center; justify-content: space-between;
+  height: 56px;
+}
+.nav-logo {
+  font-size: 18px; font-weight: 500; color: var(--accent-dark);
+  display: flex; align-items: center; gap: 8px;
+}
+.nav-links { display: flex; gap: 4px; }
+.nav-btn {
+  background: none; border: none; cursor: pointer;
+  font-size: 13px; color: var(--color-text-secondary);
+  padding: 6px 10px; border-radius: var(--border-radius-md);
+  transition: all 0.15s;
+}
+.nav-btn:hover, .nav-btn.active { background: var(--accent-light); color: var(--accent-dark); font-weight: 500; }
+.nav-cta {
+  background: var(--accent); color: #fff; border: none; cursor: pointer;
+  font-size: 13px; font-weight: 500; padding: 8px 16px;
+  border-radius: var(--border-radius-md); transition: all 0.15s;
+}
+.nav-cta:hover { background: var(--accent-dark); }
+
+.hero {
+  background: var(--color-background-primary);
+  padding: 4rem 2rem 3rem;
+  text-align: center;
+  border-bottom: 0.5px solid var(--border);
+}
+.hero-eyebrow {
+  font-size: 12px; letter-spacing: 0.08em; text-transform: uppercase;
+  color: var(--accent); font-weight: 500; margin-bottom: 1rem;
+}
+.hero-title {
+  font-size: 36px; font-weight: 500; line-height: 1.2;
+  color: var(--color-text-primary); margin-bottom: 1rem;
+  max-width: 560px; margin-left: auto; margin-right: auto;
+}
+.hero-title em { color: var(--accent); font-style: normal; }
+.hero-sub {
+  font-size: 16px; color: var(--color-text-secondary); line-height: 1.7;
+  max-width: 480px; margin: 0 auto 2rem;
+}
+.hero-buttons { display: flex; gap: 12px; justify-content: center; flex-wrap: wrap; }
+.btn-primary {
+  background: var(--accent); color: #fff; border: none; cursor: pointer;
+  font-size: 15px; font-weight: 500; padding: 14px 28px;
+  border-radius: var(--border-radius-lg); transition: all 0.15s;
+}
+.btn-primary:hover { background: var(--accent-dark); transform: translateY(-1px); }
+.btn-outline {
+  background: none; color: var(--accent-dark); cursor: pointer;
+  font-size: 15px; font-weight: 500; padding: 14px 28px;
+  border-radius: var(--border-radius-lg); border: 1px solid var(--accent);
+  transition: all 0.15s;
+}
+.btn-outline:hover { background: var(--accent-light); }
+
+.section { padding: 3rem 2rem; }
+.section-title { font-size: 22px; font-weight: 500; margin-bottom: 0.5rem; }
+.section-sub { font-size: 15px; color: var(--color-text-secondary); margin-bottom: 2rem; line-height: 1.6; }
+
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); gap: 12px; }
+.card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--border);
+  border-radius: var(--border-radius-lg);
+  padding: 1.25rem;
+}
+.card-icon { font-size: 22px; color: var(--accent); margin-bottom: 10px; }
+.card-title { font-size: 15px; font-weight: 500; margin-bottom: 6px; }
+.card-text { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+
+.stats-row { display: flex; gap: 12px; flex-wrap: wrap; margin-bottom: 2rem; }
+.stat-card {
+  flex: 1; min-width: 120px;
+  background: var(--color-background-secondary);
+  border-radius: var(--border-radius-md);
+  padding: 1rem; text-align: center;
+}
+.stat-num { font-size: 24px; font-weight: 500; color: var(--accent-dark); }
+.stat-label { font-size: 12px; color: var(--color-text-secondary); margin-top: 4px; }
+
+.week-item {
+  border: 0.5px solid var(--border);
+  border-radius: var(--border-radius-lg);
+  margin-bottom: 10px; overflow: hidden;
+}
+.week-header {
+  background: var(--color-background-secondary);
+  padding: 1rem 1.25rem;
+  display: flex; align-items: center; gap: 12px; cursor: pointer;
+}
+.week-badge {
+  background: var(--accent); color: #fff;
+  font-size: 11px; font-weight: 500; padding: 3px 10px;
+  border-radius: 20px; white-space: nowrap;
+}
+.week-title { font-size: 14px; font-weight: 500; flex: 1; }
+.week-body { padding: 1.25rem; display: none; border-top: 0.5px solid var(--border); }
+.week-body.open { display: block; }
+.lesson-list { list-style: none; }
+.lesson-list li {
+  font-size: 13px; color: var(--color-text-secondary); line-height: 1.7;
+  padding: 3px 0; display: flex; align-items: flex-start; gap: 8px;
+}
+.lesson-list li::before { content: "→"; color: var(--accent); flex-shrink: 0; }
+
+.pricing-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 16px; }
+.price-card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--border);
+  border-radius: var(--border-radius-lg);
+  padding: 1.5rem; text-align: center;
+}
+.price-card.featured { border: 2px solid var(--accent); }
+.price-badge {
+  display: inline-block; background: var(--accent-light); color: var(--accent-dark);
+  font-size: 11px; font-weight: 500; padding: 3px 10px;
+  border-radius: 20px; margin-bottom: 12px;
+}
+.price-amount { font-size: 32px; font-weight: 500; color: var(--color-text-primary); }
+.price-period { font-size: 13px; color: var(--color-text-secondary); margin-bottom: 1rem; }
+.price-features { text-align: left; list-style: none; margin-bottom: 1.5rem; }
+.price-features li { font-size: 13px; color: var(--color-text-secondary); padding: 4px 0; display: flex; gap: 8px; }
+.price-features li i { color: var(--accent); font-size: 15px; flex-shrink: 0; margin-top: 2px; }
+
+.post-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(220px, 1fr)); gap: 12px; }
+.post-card {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--border);
+  border-radius: var(--border-radius-lg);
+  padding: 1.25rem;
+}
+.post-tag {
+  font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em;
+  color: var(--accent); margin-bottom: 8px; display: block;
+}
+.post-text { font-size: 13px; color: var(--color-text-secondary); line-height: 1.6; }
+
+.about-layout { display: grid; grid-template-columns: 1fr 2fr; gap: 2rem; align-items: start; }
+.avatar-block { text-align: center; }
+.avatar {
+  width: 80px; height: 80px; border-radius: 50%;
+  background: var(--accent-light); color: var(--accent-dark);
+  font-size: 28px; font-weight: 500;
+  display: flex; align-items: center; justify-content: center;
+  margin: 0 auto 1rem;
+}
+.fluency-bar-wrap { margin: 6px 0; }
+.fluency-label { font-size: 12px; color: var(--color-text-secondary); margin-bottom: 4px; display: flex; justify-content: space-between; }
+.fluency-track { background: var(--color-background-secondary); border-radius: 4px; height: 6px; overflow: hidden; }
+.fluency-fill { height: 100%; border-radius: 4px; background: var(--accent); }
+
+.testimonial {
+  background: var(--accent-light);
+  border-radius: var(--border-radius-lg);
+  padding: 1.25rem 1.5rem; margin: 8px 0;
+  border-left: 3px solid var(--accent);
+}
+.testimonial-text { font-size: 14px; color: var(--accent-dark); line-height: 1.7; margin-bottom: 8px; }
+.testimonial-author { font-size: 12px; font-weight: 500; color: var(--accent); }
+
+.blog-post {
+  background: var(--color-background-primary);
+  border: 0.5px solid var(--border);
+  border-radius: var(--border-radius-lg);
+  padding: 1.25rem; margin-bottom: 12px;
+  display: flex; gap: 16px; align-items: flex-start;
+}
+.blog-date { font-size: 11px; color: var(--color-text-secondary); margin-top: 6px; }
+
+.sales-section {
+  background: var(--accent-dark); color: #fff;
+  border-radius: var(--border-radius-lg);
+  padding: 2rem; text-align: center; margin: 2rem 0;
+}
+.sales-title { font-size: 22px; font-weight: 500; margin-bottom: 0.5rem; }
+.sales-sub { font-size: 14px; opacity: 0.85; margin-bottom: 1.5rem; line-height: 1.6; }
+.sales-btn {
+  background: #fff; color: var(--accent-dark); border: none; cursor: pointer;
+  font-size: 15px; font-weight: 500; padding: 14px 32px;
+  border-radius: var(--border-radius-lg); transition: all 0.15s;
+}
+.sales-btn:hover { background: var(--accent-light); }
+
+.service-card {
+  display: flex; gap: 16px; align-items: flex-start;
+  border: 0.5px solid var(--border);
+  border-radius: var(--border-radius-lg);
+  padding: 1.25rem; margin-bottom: 12px;
+  background: var(--color-background-primary);
+}
+.service-icon-wrap {
+  width: 44px; height: 44px; border-radius: var(--border-radius-md);
+  background: var(--accent-light); color: var(--accent-dark);
+  display: flex; align-items: center; justify-content: center;
+  flex-shrink: 0; font-size: 20px;
+}
+.service-price { font-size: 16px; font-weight: 500; color: var(--accent-dark); margin-top: 4px; }
+
+.divider { border: none; border-top: 0.5px solid var(--border); margin: 0.5rem 0 2rem; }
+
+.tab-bar { display: flex; border-bottom: 0.5px solid var(--border); margin-bottom: 1.5rem; }
+.tab {
+  padding: 10px 16px; font-size: 13px; cursor: pointer;
+  color: var(--color-text-secondary); border-bottom: 2px solid transparent;
+  background: none; border-left: none; border-right: none; border-top: none;
+  transition: all 0.15s;
+}
+.tab.active { color: var(--accent-dark); border-bottom-color: var(--accent); font-weight: 500; }
+.tab-content { display: none; }
+.tab-content.active { display: block; }
+
+.promise-box {
+  background: var(--gold-light); border-radius: var(--border-radius-lg);
+  border-left: 3px solid var(--gold);
+  padding: 1.25rem 1.5rem; margin-bottom: 1.5rem;
+}
+.promise-label { font-size: 11px; font-weight: 500; text-transform: uppercase; letter-spacing: 0.06em; color: var(--gold); margin-bottom: 6px; }
+.promise-text { font-size: 15px; color: #412402; line-height: 1.7; }
+
+.target-list { list-style: none; }
+.target-list li {
+  display: flex; gap: 12px; align-items: flex-start;
+  padding: 10px 0; border-bottom: 0.5px solid var(--border);
+  font-size: 14px; color: var(--color-text-secondary); line-height: 1.6;
+}
+.target-list li i { color: var(--accent); flex-shrink: 0; margin-top: 2px; }
+
+.bonus-card {
+  border: 0.5px solid var(--border);
+  border-radius: var(--border-radius-lg);
+  padding: 1rem 1.25rem; display: flex; gap: 14px;
+  align-items: flex-start; margin-bottom: 10px;
+  background: var(--color-background-primary);
+}
+.bonus-num {
+  width: 28px; height: 28px; border-radius: 50%;
+  background: var(--coral-light); color: var(--coral);
+  display: flex; align-items: center; justify-content: center;
+  font-size: 12px; font-weight: 500; flex-shrink: 0;
+}
+
+.checkout-row { display: grid; grid-template-columns: 1fr 1fr; gap: 12px; margin-top: 1rem; }
+.checkout-card {
+  border: 0.5px solid var(--border); border-radius: var(--border-radius-md);
+  padding: 1rem; text-align: center; background: var(--color-background-primary);
+}
+.checkout-logo { font-size: 22px; margin-bottom: 6px; }
+.checkout-name { font-size: 13px; font-weight: 500; margin-bottom: 3px; }
+.checkout-desc { font-size: 11px; color: var(--color-text-secondary); }
+</style>
+
+<h2 class="sr-only">Habla Español — Spanish mini-course and language tutor portfolio</h2>
+
+<nav>
+  <div class="nav-logo"><i class="ti ti-language" aria-hidden="true"></i> Habla Español</div>
+  <div class="nav-links">
+    <button class="nav-btn active" onclick="goPage('home',this)">Home</button>
+    <button class="nav-btn" onclick="goPage('course',this)">Course</button>
+    <button class="nav-btn" onclick="goPage('services',this)">Services</button>
+    <button class="nav-btn" onclick="goPage('about',this)">About</button>
+    <button class="nav-btn" onclick="goPage('blog',this)">Blog</button>
+    <button class="nav-btn" onclick="goPage('pricing',this)">Pricing</button>
+  </div>
+  <button class="nav-cta" onclick="goPage('pricing',null)">Enroll Now</button>
+</nav>
+
+<!-- HOME PAGE -->
+<div id="page-home" class="page active">
+  <div class="hero">
+    <div class="hero-eyebrow"><i class="ti ti-star-filled" aria-hidden="true"></i> A1 → A2 in 4–8 weeks</div>
+    <h1 class="hero-title">Speak real Spanish — <em>not just textbook phrases</em></h1>
+    <p class="hero-sub">A beginner-friendly mini-course that gives English speakers real conversational foundations. No apps. No boring drills. Just the Spanish that actually matters.</p>
+    <div class="hero-buttons">
+      <button class="btn-primary" onclick="goPage('pricing',null)">Start for $12/month</button>
+      <button class="btn-outline" onclick="goPage('services',null)">Hire Me for Practice</button>
+    </div>
+  </div>
+
+  <div class="section" style="background: var(--color-background-secondary);">
+    <div class="stats-row">
+      <div class="stat-card"><div class="stat-num">4–8</div><div class="stat-label">Weeks to A2</div></div>
+      <div class="stat-card"><div class="stat-num">$12</div><div class="stat-label">Per month</div></div>
+      <div class="stat-card"><div class="stat-num">6</div><div class="stat-label">Core modules</div></div>
+      <div class="stat-card"><div class="stat-num">100%</div><div class="stat-label">Self-paced</div></div>
+    </div>
+
+    <h2 class="section-title">Why Habla Español works</h2>
+    <p class="section-sub">Built for English speakers who've tried apps and failed. We skip the filler and teach real, spoken Spanish.</p>
+    <div class="card-grid">
+      <div class="card"><div class="card-icon"><i class="ti ti-microphone" aria-hidden="true"></i></div><div class="card-title">Speak from day one</div><div class="card-text">Every lesson ends with a speaking exercise — because output is how you actually learn.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-clock" aria-hidden="true"></i></div><div class="card-title">20 min/day is enough</div><div class="card-text">Designed for busy people. Short lessons that compound over 4–8 weeks.</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-messages" aria-hidden="true"></i></div><div class="card-title">Real conversation scripts</div><div class="card-text">Order food, meet people, ask for help — actual scenarios, not "the pen is on the table."</div></div>
+      <div class="card"><div class="card-icon"><i class="ti ti-heart" aria-hidden="true"></i></div><div class="card-title">No shame, no pressure</div><div class="card-text">Beginner-safe environment. Mistakes are the method here.</div></div>
+    </div>
+  </div>
+
+  <div class="section">
+    <h2 class="section-title">What students say</h2>
+    <div class="testimonial"><p class="testimonial-text">"I tried Duolingo for a year and couldn't hold a sentence. After week 3 of Habla Español I ordered a full meal in a Mexican restaurant and the waiter didn't switch to English."</p><div class="testimonial-author">— Sarah K., Texas</div></div>
+    <div class="testimonial"><p class="testimonial-text">"The worksheets are so practical. I used the travel phrases on my trip to Colombia two weeks after starting."</p><div class="testimonial-author">— Marcus T., UK</div></div>
+  </div>
+
+  <div class="section" style="background: var(--color-background-secondary);">
+    <h2 class="section-title">10 posts selling the course</h2>
+    <p class="section-sub">Copy-paste these for Instagram, TikTok, Twitter, or LinkedIn:</p>
+    <div class="post-grid">
+      <div class="post-card"><span class="post-tag">Hook post</span><p class="post-text">"Duolingo gave me a 500-day streak and I still can't order coffee in Spanish. Here's what actually works ☕🇪🇸"</p></div>
+      <div class="post-card"><span class="post-tag">Pain point</span><p class="post-text">"The problem isn't that Spanish is hard. The problem is apps teach you to read, not speak. Here's the fix."</p></div>
+      <div class="post-card"><span class="post-tag">Story</span><p class="post-text">"My student Sarah spent 3 weeks in Habla Español and had her first full conversation with a native speaker in week 4. 🔥"</p></div>
+      <div class="post-card"><span class="post-tag">Tip teaser</span><p class="post-text">"The 7 Spanish sentences you need before any trip. (Swipe for the full list — save this.)"</p></div>
+      <div class="post-card"><span class="post-tag">Objection</span><p class="post-text">"'I'm too old to learn a language.' False. The real reason adults struggle is they learn wrong — not because their brain can't do it."</p></div>
+      <div class="post-card"><span class="post-tag">Social proof</span><p class="post-text">"Marcus had zero Spanish. 8 weeks later he navigated Bogotá solo. What changed? 20 minutes a day + the right method."</p></div>
+      <div class="post-card"><span class="post-tag">Curiosity</span><p class="post-text">"There are 5 Spanish words English speakers almost always mispronounce. Are you making these? 🎙️"</p></div>
+      <div class="post-card"><span class="post-tag">Value post</span><p class="post-text">"Greetings beyond hola: 8 ways Spanish speakers actually say hello depending on time of day, region, and vibe."</p></div>
+      <div class="post-card"><span class="post-tag">Urgency</span><p class="post-text">"Habla Español closes enrollment this Friday. 6 modules. Worksheets. Live Q&As. Starting at $12. Link in bio."</p></div>
+      <div class="post-card"><span class="post-tag">CTA</span><p class="post-text">"If you've been meaning to learn Spanish for years and keep putting it off — this 4-week course is built specifically for you. Join us. 🇪🇸"</p></div>
+    </div>
+  </div>
+</div>
+
+<!-- COURSE PAGE -->
+<div id="page-course" class="page">
+  <div class="section">
+    <div class="promise-box">
+      <div class="promise-label">The promise</div>
+      <p class="promise-text">In 4–8 weeks, you'll go from zero Spanish to confidently holding basic conversations — greetings, shopping, travel, and social situations — at the A1–A2 level. No previous experience needed.</p>
+    </div>
+
+    <div class="tab-bar">
+      <button class="tab active" onclick="switchTab('curriculum',this)">Lesson plan</button>
+      <button class="tab" onclick="switchTab('student',this)">Target student</button>
+      <button class="tab" onclick="switchTab('worksheets',this)">Worksheets</button>
+      <button class="tab" onclick="switchTab('bonuses',this)">Bonuses</button>
+    </div>
+
+    <div id="tab-curriculum" class="tab-content active">
+      <h2 class="section-title">6-week lesson plan</h2>
+      <p class="section-sub">Click a week to expand. Each module includes video lessons, a worksheet, a speaking assignment, and a mini quiz.</p>
+
+      <div class="week-item">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-badge">Week 1</span>
+          <span class="week-title">Survival Spanish — Hello, Goodbye, and Who Are You?</span>
+          <i class="ti ti-chevron-down" aria-hidden="true" style="color:var(--color-text-secondary);"></i>
+        </div>
+        <div class="week-body">
+          <ul class="lesson-list">
+            <li>Pronunciation crash course: vowels, rolling R, and stress rules</li>
+            <li>Greetings: hola, buenos días/tardes/noches, ¿cómo estás?</li>
+            <li>Introducing yourself: name, country, job</li>
+            <li>Numbers 1–20 and basic counting</li>
+            <li>Assignment: Record a 60-second "about me" in Spanish</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-item">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-badge">Week 2</span>
+          <span class="week-title">Real Life Vocabulary — Food, Places, and Everyday Objects</span>
+          <i class="ti ti-chevron-down" aria-hidden="true" style="color:var(--color-text-secondary);"></i>
+        </div>
+        <div class="week-body">
+          <ul class="lesson-list">
+            <li>Essential nouns and gender (el/la, un/una)</li>
+            <li>Restaurant vocabulary: ordering, asking for the bill</li>
+            <li>Grocery and market phrases</li>
+            <li>Lesson script: a café conversation (read aloud with partner)</li>
+            <li>Assignment: Write and voice a fake restaurant order</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-item">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-badge">Week 3</span>
+          <span class="week-title">Action Words — Present Tense Verbs That Do the Work</span>
+          <i class="ti ti-chevron-down" aria-hidden="true" style="color:var(--color-text-secondary);"></i>
+        </div>
+        <div class="week-body">
+          <ul class="lesson-list">
+            <li>Top 20 high-frequency verbs: ser, estar, tener, ir, querer, poder…</li>
+            <li>Present tense -ar, -er, -ir conjugation patterns</li>
+            <li>Ser vs. estar: the forever Spanish question, explained simply</li>
+            <li>Quick grammar: subject pronouns and when to drop them</li>
+            <li>Assignment: 5-sentence daily routine in Spanish</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-item">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-badge">Week 4</span>
+          <span class="week-title">Travel Spanish — Getting Around Confidently</span>
+          <i class="ti ti-chevron-down" aria-hidden="true" style="color:var(--color-text-secondary);"></i>
+        </div>
+        <div class="week-body">
+          <ul class="lesson-list">
+            <li>Directions: left, right, straight, near, far</li>
+            <li>Transport vocabulary: taxi, bus, metro, airport</li>
+            <li>Hotel check-in script: full practice dialogue</li>
+            <li>Emergency phrases and asking for help</li>
+            <li>Assignment: Navigate a mock city map using only Spanish instructions</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-item">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-badge">Week 5</span>
+          <span class="week-title">Social Spanish — Make Friends and Small Talk</span>
+          <i class="ti ti-chevron-down" aria-hidden="true" style="color:var(--color-text-secondary);"></i>
+        </div>
+        <div class="week-body">
+          <ul class="lesson-list">
+            <li>Describing people: personality, appearance, age</li>
+            <li>Talking about likes/dislikes with gustar + infinitive</li>
+            <li>Questions to keep a conversation alive</li>
+            <li>Regional slang sampler: Spain, Mexico, Colombia</li>
+            <li>Assignment: 3-minute conversation simulation (written or recorded)</li>
+          </ul>
+        </div>
+      </div>
+
+      <div class="week-item">
+        <div class="week-header" onclick="toggleWeek(this)">
+          <span class="week-badge">Week 6</span>
+          <span class="week-title">A2 Milestone — Past, Future, and Your First Real Conversation</span>
+          <i class="ti ti-chevron-down" aria-hidden="true" style="color:var(--color-text-secondary);"></i>
+        </div>
+        <div class="week-body">
+          <ul class="lesson-list">
+            <li>Intro to preterite past tense (regular verbs only)</li>
+            <li>Near future: ir + a + infinitive</li>
+            <li>Putting it all together: a 5-minute mock conversation</li>
+            <li>A2 self-assessment checklist</li>
+            <li>Final assignment: record a 3-minute video — your A2 showcase</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="tab-student" class="tab-content">
+      <h2 class="section-title">Is this course for you?</h2>
+      <ul class="target-list">
+        <li><i class="ti ti-check" aria-hidden="true"></i>You're an English speaker with zero or very basic Spanish</li>
+        <li><i class="ti ti-check" aria-hidden="true"></i>You've tried apps like Duolingo but felt stuck or bored</li>
+        <li><i class="ti ti-check" aria-hidden="true"></i>You're planning a trip to a Spanish-speaking country</li>
+        <li><i class="ti ti-check" aria-hidden="true"></i>You want to connect with Spanish-speaking family, friends, or colleagues</li>
+        <li><i class="ti ti-check" aria-hidden="true"></i>You can commit just 20 minutes a day, 5 days a week</li>
+        <li><i class="ti ti-check" aria-hidden="true"></i>You're not looking for grammar exams — you want to actually speak</li>
+        <li><i class="ti ti-x" aria-hidden="true" style="color:var(--coral)"></i>This is NOT for people already at B1+ level</li>
+        <li><i class="ti ti-x" aria-hidden="true" style="color:var(--coral)"></i>This is NOT a passive course — you will be asked to speak and write</li>
+      </ul>
+    </div>
+
+    <div id="tab-worksheets" class="tab-content">
+      <h2 class="section-title">Worksheet ideas</h2>
+      <p class="section-sub">Every module includes a printable or fillable PDF worksheet. Here are the templates:</p>
+      <div class="card-grid">
+        <div class="card"><div class="card-icon"><i class="ti ti-file-text" aria-hidden="true"></i></div><div class="card-title">Vocabulary flashcard builder</div><div class="card-text">Fill-in English → Spanish with pronunciation guide column.</div></div>
+        <div class="card"><div class="card-icon"><i class="ti ti-edit" aria-hidden="true"></i></div><div class="card-title">Sentence scrambler</div><div class="card-text">Reorder scrambled Spanish words into correct sentences.</div></div>
+        <div class="card"><div class="card-icon"><i class="ti ti-microphone" aria-hidden="true"></i></div><div class="card-title">Speaking prompt cards</div><div class="card-text">10 situational prompts to practice aloud (e.g. "you're lost near a park").</div></div>
+        <div class="card"><div class="card-icon"><i class="ti ti-map-pin" aria-hidden="true"></i></div><div class="card-title">Travel prep sheet</div><div class="card-text">Fill in your trip details and personalize 15 key phrases.</div></div>
+        <div class="card"><div class="card-icon"><i class="ti ti-list-check" aria-hidden="true"></i></div><div class="card-title">Verb conjugation drill</div><div class="card-text">Grid template for practicing all present tense endings.</div></div>
+        <div class="card"><div class="card-icon"><i class="ti ti-trophy" aria-hidden="true"></i></div><div class="card-title">A2 progress tracker</div><div class="card-text">Weekly self-check with CEFR-aligned can-do statements.</div></div>
+      </div>
+    </div>
+
+    <div id="tab-bonuses" class="tab-content">
+      <h2 class="section-title">What's included as bonuses</h2>
+      <div class="bonus-card"><div class="bonus-num">1</div><div><div class="card-title">Pocket phrasebook PDF</div><div class="card-text" style="font-size:13px; color:var(--color-text-secondary); margin-top:4px; line-height:1.6;">150 most useful Spanish phrases organized by situation — offline-ready, print-friendly.</div></div></div>
+      <div class="bonus-card"><div class="bonus-num">2</div><div><div class="card-title">Monthly live Q&A (Zoom)</div><div class="card-text" style="font-size:13px; color:var(--color-text-secondary); margin-top:4px; line-height:1.6;">One group call per month to ask questions, get pronunciation feedback, and practice live.</div></div></div>
+      <div class="bonus-card"><div class="bonus-num">3</div><div><div class="card-title">Audio pronunciation pack</div><div class="card-text" style="font-size:13px; color:var(--color-text-secondary); margin-top:4px; line-height:1.6;">MP3 files of every key phrase spoken clearly by a native speaker. Listen and repeat.</div></div></div>
+      <div class="bonus-card"><div class="bonus-num">4</div><div><div class="card-title">Private student community</div><div class="card-text" style="font-size:13px; color:var(--color-text-secondary); margin-top:4px; line-height:1.6;">Access to a Discord or Notion group where students practice together and share wins.</div></div></div>
+      <div class="bonus-card"><div class="bonus-num">5</div><div><div class="card-title">Cultural cheat sheet</div><div class="card-text" style="font-size:13px; color:var(--color-text-secondary); margin-top:4px; line-height:1.6;">Do's and don'ts across Spain, Mexico, Argentina, and Colombia — so you don't just speak Spanish, you fit in.</div></div></div>
+    </div>
+  </div>
+
+  <div class="sales-section" style="margin: 0 2rem 2rem;">
+    <div class="sales-title">Ready to start speaking Spanish?</div>
+    <div class="sales-sub">Join students who went from zero to A2 in 4–8 weeks. Starting at just $12/month.</div>
+    <button class="sales-btn" onclick="goPage('pricing',null)">See pricing & enroll →</button>
+  </div>
+</div>
+
+<!-- SERVICES PAGE -->
+<div id="page-services" class="page">
+  <div class="section">
+    <h2 class="section-title">1-on-1 tutoring & practice sessions</h2>
+    <p class="section-sub">Book a live session for personalized feedback, pronunciation coaching, or conversational practice — in real time.</p>
+
+    <div class="service-card">
+      <div class="service-icon-wrap"><i class="ti ti-messages" aria-hidden="true"></i></div>
+      <div>
+        <div class="card-title">Conversational practice session</div>
+        <div class="card-text" style="font-size:13px; line-height:1.6; margin: 4px 0 6px;">45 minutes of free-flowing Spanish conversation. I guide the topics, correct naturally, and send a written summary after.</div>
+        <div class="service-price">$25 / session</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon-wrap"><i class="ti ti-book" aria-hidden="true"></i></div>
+      <div>
+        <div class="card-title">Grammar & pronunciation deep-dive</div>
+        <div class="card-text" style="font-size:13px; line-height:1.6; margin: 4px 0 6px;">Targeted 60-min session on a grammar point or pronunciation issue you're struggling with. Includes exercises and notes.</div>
+        <div class="service-price">$35 / session</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon-wrap"><i class="ti ti-calendar" aria-hidden="true"></i></div>
+      <div>
+        <div class="card-title">Weekly accountability package</div>
+        <div class="card-text" style="font-size:13px; line-height:1.6; margin: 4px 0 6px;">4 sessions per month (once a week). Best for students who want structured progress alongside the course.</div>
+        <div class="service-price">$80 / month</div>
+      </div>
+    </div>
+
+    <div class="service-card">
+      <div class="service-icon-wrap"><i class="ti ti-plane" aria-hidden="true"></i></div>
+      <div>
+        <div class="card-title">Pre-trip intensive crash course</div>
+        <div class="card-text" style="font-size:13px; line-height:1.6; margin: 4px 0 6px;">3 focused sessions before your travel. We cover your specific destination, local slang, restaurant ordering, and navigation.</div>
+        <div class="service-price">$75 / 3 sessions</div>
+      </div>
+    </div>
+
+    <button class="btn-primary" style="margin-top: 1rem;" onclick="sendPrompt('I want to book a Spanish tutoring session with Maher. What are the next steps?')">Book a session ↗</button>
+
+    <hr class="divider">
+
+    <h2 class="section-title">Available on</h2>
+    <div class="card-grid" style="margin-top: 1rem;">
+      <div class="card" style="text-align:center;"><i class="ti ti-brand-zoom" style="font-size:28px; color:var(--accent);" aria-hidden="true"></i><div class="card-title" style="margin-top:8px;">Zoom</div><div class="card-text">For live video sessions</div></div>
+      <div class="card" style="text-align:center;"><i class="ti ti-message-circle" style="font-size:28px; color:var(--accent);" aria-hidden="true"></i><div class="card-title" style="margin-top:8px;">WhatsApp</div><div class="card-text">For async voice notes</div></div>
+      <div class="card" style="text-align:center;"><i class="ti ti-brand-discord" style="font-size:28px; color:var(--accent);" aria-hidden="true"></i><div class="card-title" style="margin-top:8px;">Discord</div><div class="card-text">Community access</div></div>
+    </div>
+  </div>
+</div>
+
+<!-- ABOUT PAGE -->
+<div id="page-about" class="page">
+  <div class="section">
+    <div class="about-layout">
+      <div class="avatar-block">
+        <div class="avatar">M</div>
+        <div style="font-size:15px; font-weight:500;">Maher</div>
+        <div style="font-size:13px; color:var(--color-text-secondary); margin:4px 0;">Spanish educator & language tutor</div>
+        <div style="margin-top: 1rem;">
+          <div class="fluency-bar-wrap">
+            <div class="fluency-label"><span>Spanish</span><span>Native/C2</span></div>
+            <div class="fluency-track"><div class="fluency-fill" style="width: 100%;"></div></div>
+          </div>
+          <div class="fluency-bar-wrap">
+            <div class="fluency-label"><span>English</span><span>C1</span></div>
+            <div class="fluency-track"><div class="fluency-fill" style="width: 85%;"></div></div>
+          </div>
+          <div class="fluency-bar-wrap">
+            <div class="fluency-label"><span>French</span><span>B1</span></div>
+            <div class="fluency-track"><div class="fluency-fill" style="width: 55%;"></div></div>
+          </div>
+        </div>
+      </div>
+      <div>
+        <h2 class="section-title">My language journey</h2>
+        <p style="font-size:14px; color:var(--color-text-secondary); line-height:1.8; margin-bottom:1rem;">I grew up speaking Spanish and became obsessed with how languages work after struggling to learn English as a teenager. I know exactly what it feels like to feel stuck — to study for months and still freeze when someone speaks to you.</p>
+        <p style="font-size:14px; color:var(--color-text-secondary); line-height:1.8; margin-bottom:1rem;">That frustration led me to develop a teaching method built on output-first learning: speak before you're ready, make mistakes on purpose, and learn from real conversations — not conjugation tables.</p>
+        <p style="font-size:14px; color:var(--color-text-secondary); line-height:1.8; margin-bottom:1.5rem;">I've taught over 50 English-speaking students to reach A2 and beyond. Habla Español is the method I wish I'd had when I started English.</p>
+
+        <div class="card-grid">
+          <div class="card"><div class="card-icon"><i class="ti ti-users" aria-hidden="true"></i></div><div class="card-title">50+ students</div><div class="card-text">Helped to A2 and above</div></div>
+          <div class="card"><div class="card-icon"><i class="ti ti-globe" aria-hidden="true"></i></div><div class="card-title">3 languages</div><div class="card-text">Spanish, English, French</div></div>
+          <div class="card"><div class="card-icon"><i class="ti ti-clock" aria-hidden="true"></i></div><div class="card-title">200+ hours</div><div class="card-text">Of tutoring experience</div></div>
+        </div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- BLOG PAGE -->
+<div id="page-blog" class="page">
+  <div class="section">
+    <h2 class="section-title">Language tips & insights</h2>
+    <p class="section-sub">Short, practical reads for English speakers learning Spanish.</p>
+
+    <div class="blog-post">
+      <div style="width:40px; height:40px; border-radius:var(--border-radius-md); background:var(--accent-light); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="ti ti-microphone" style="color:var(--accent);" aria-hidden="true"></i></div>
+      <div>
+        <div class="card-title">Why you should speak Spanish before you're ready</div>
+        <div class="blog-date">June 2026 · 4 min read</div>
+        <div class="card-text" style="margin-top:6px;">Output builds fluency faster than input. Here's why making mistakes out loud is the fastest path to actually speaking.</div>
+      </div>
+    </div>
+
+    <div class="blog-post">
+      <div style="width:40px; height:40px; border-radius:var(--border-radius-md); background:var(--gold-light); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="ti ti-bulb" style="color:var(--gold);" aria-hidden="true"></i></div>
+      <div>
+        <div class="card-title">Ser vs. estar: the clearest explanation you'll read</div>
+        <div class="blog-date">May 2026 · 6 min read</div>
+        <div class="card-text" style="margin-top:6px;">One describes identity, the other describes state. I'll give you a rule of thumb that works 90% of the time.</div>
+      </div>
+    </div>
+
+    <div class="blog-post">
+      <div style="width:40px; height:40px; border-radius:var(--border-radius-md); background:var(--coral-light); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="ti ti-map-pin" style="color:var(--coral);" aria-hidden="true"></i></div>
+      <div>
+        <div class="card-title">5 Spanish phrases that change meaning by country</div>
+        <div class="blog-date">April 2026 · 3 min read</div>
+        <div class="card-text" style="margin-top:6px;">What's totally fine in Mexico might raise eyebrows in Spain. Here are the ones to know before you travel.</div>
+      </div>
+    </div>
+
+    <div class="blog-post">
+      <div style="width:40px; height:40px; border-radius:var(--border-radius-md); background:var(--accent-light); display:flex; align-items:center; justify-content:center; flex-shrink:0;"><i class="ti ti-clock" style="color:var(--accent);" aria-hidden="true"></i></div>
+      <div>
+        <div class="card-title">How to learn Spanish in 20 minutes a day</div>
+        <div class="blog-date">March 2026 · 5 min read</div>
+        <div class="card-text" style="margin-top:6px;">You don't need 2 hours. You need 20 focused minutes and the right structure. Here's the daily routine that works.</div>
+      </div>
+    </div>
+  </div>
+</div>
+
+<!-- PRICING PAGE -->
+<div id="page-pricing" class="page">
+  <div class="section">
+    <h2 class="section-title">Simple, affordable pricing</h2>
+    <p class="section-sub">One course, two flexible plans. No hidden fees. Cancel anytime.</p>
+
+    <div class="pricing-grid">
+      <div class="price-card">
+        <div class="price-badge">Monthly</div>
+        <div class="price-amount">$12</div>
+        <div class="price-period">per month · cancel anytime</div>
+        <ul class="price-features">
+          <li><i class="ti ti-check" aria-hidden="true"></i>All 6 course modules</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>All worksheets & assignments</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Audio pronunciation pack</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Community access</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Monthly live Q&A</li>
+        </ul>
+        <button class="btn-outline" style="width:100%;" onclick="sendPrompt('I want to enroll in Habla Español for $12/month. How do I sign up?')">Get started ↗</button>
+      </div>
+      <div class="price-card featured">
+        <div class="price-badge" style="background:var(--accent);color:#fff;">Best value ✦</div>
+        <div class="price-amount">$20</div>
+        <div class="price-period">for 2 months · save $4</div>
+        <ul class="price-features">
+          <li><i class="ti ti-check" aria-hidden="true"></i>Everything in monthly</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Pocket phrasebook PDF</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Cultural cheat sheet</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Priority email support</li>
+          <li><i class="ti ti-check" aria-hidden="true"></i>Completion certificate</li>
+        </ul>
+        <button class="btn-primary" style="width:100%;" onclick="sendPrompt('I want to enroll in Habla Español for $20 for 2 months. How do I sign up?')">Enroll for 2 months ↗</button>
+      </div>
+    </div>
+
+    <hr class="divider">
+    <h2 class="section-title">Secure checkout options</h2>
+    <p class="section-sub">Available on Gumroad, Teachable, or Notion. Pay via:</p>
+    <div class="checkout-row">
+      <div class="checkout-card">
+        <div class="checkout-logo"><i class="ti ti-credit-card" style="font-size:24px; color:#003087;" aria-hidden="true"></i></div>
+        <div class="checkout-name">PayPal</div>
+        <div class="checkout-desc">Buy now, pay with your PayPal account or card</div>
+      </div>
+      <div class="checkout-card">
+        <div class="checkout-logo"><i class="ti ti-shield-check" style="font-size:24px; color:#635bff;" aria-hidden="true"></i></div>
+        <div class="checkout-name">Stripe</div>
+        <div class="checkout-desc">Secure card payment — Visa, Mastercard, Amex</div>
+      </div>
+    </div>
+
+    <div class="sales-section" style="margin-top: 2rem;">
+      <div class="sales-title">30-day money-back guarantee</div>
+      <div class="sales-sub">If you complete week 1 and don't feel the difference, email me for a full refund. No questions asked.</div>
+      <button class="sales-btn" onclick="sendPrompt('I want to claim the 30-day money-back guarantee for Habla Español.')">Claim your guarantee ↗</button>
+    </div>
+  </div>
+</div>
+
+<script>
+function goPage(id, btn) {
+  document.querySelectorAll('.page').forEach(p => p.classList.remove('active'));
+  document.getElementById('page-' + id).classList.add('active');
+  document.querySelectorAll('.nav-btn').forEach(b => b.classList.remove('active'));
+  if (btn) btn.classList.add('active');
+  window.scrollTo && window.scrollTo(0,0);
+}
+
+function toggleWeek(header) {
+  const body = header.nextElementSibling;
+  const icon = header.querySelector('.ti-chevron-down');
+  const isOpen = body.classList.contains('open');
+  document.querySelectorAll('.week-body').forEach(b => b.classList.remove('open'));
+  if (!isOpen) { body.classList.add('open'); }
+}
+
+function switchTab(id, btn) {
+  document.querySelectorAll('.tab-content').forEach(t => t.classList.remove('active'));
+  document.querySelectorAll('.tab').forEach(t => t.classList.remove('active'));
+  document.getElementById('tab-' + id).classList.add('active');
+  if (btn) btn.classList.add('active');
+}
+</script>
